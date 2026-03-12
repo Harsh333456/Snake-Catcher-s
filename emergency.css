@@ -1,0 +1,162 @@
+/* Basic Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(135deg, #fefefe, #f2f8ff);
+  color: #333;
+  padding: 20px;
+}
+.back-btn {
+  margin: 20px;
+}
+.back-btn a {
+  text-decoration: none;
+  color: #0077cc;   /* Blue color */
+  font-weight: bold;
+  font-size: 16px;
+  transition: color 0.3s;
+}
+.back-btn a:hover {
+  color: #005fa3;
+}
+
+
+/* Page Heading */
+header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+header h1 {
+  font-size: 2.5rem;
+  color: #ff6b6b;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.1);
+  animation: fadeIn 1.2s ease-in-out;
+}
+
+header p {
+  font-size: 1rem;
+  color: #666;
+  animation: fadeIn 1.5s ease-in-out;
+}
+
+/* Form Container */
+form {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  max-width: 750px;
+  margin: auto;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+  animation: slideUp 0.8s ease-in-out;
+}
+
+section {
+  margin-bottom: 20px;
+}
+
+section h2 {
+  font-size: 1.3rem;
+  margin-bottom: 12px;
+  color: #ff6b6b;
+  border-left: 5px solid #ff6b6b;
+  padding-left: 8px;
+}
+
+/* Labels & Inputs */
+label {
+  display: block;
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="url"],
+input[type="file"],
+select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: #f7f9fc;
+  transition: all 0.3s ease;
+}
+
+input:focus,
+select:focus {
+  border-color: #ff6b6b;
+  box-shadow: 0 0 8px rgba(255, 107, 107, 0.3);
+  outline: none;
+}
+
+/* Buttons */
+button {
+  padding: 10px 16px;
+  background: #ff6b6b;
+  border: none;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 5px;
+  font-weight: bold;
+  transition: transform 0.2s ease, background 0.3s ease;
+}
+
+button:hover {
+  background: #e05555;
+  transform: translateY(-2px);
+}
+
+#whatsappBtn {
+  background: #25d366;
+  margin:1rem;
+}
+
+#whatsappBtn:hover {
+  background: #1eb857;
+}
+
+/* Success Box */
+#successBox {
+  background: #e6fffa;
+  border: 1px solid #38a169;
+  padding: 15px;
+  border-radius: 8px;
+  text-align: center;
+  margin-top: 20px;
+  animation: fadeIn 1.2s ease-in-out;
+}
+
+#successBox h2 {
+  color: #2f855a;
+}
+
+small {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(50px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+  form {
+    padding: 15px;
+  }
+}

@@ -1,0 +1,163 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f8f9fa;   /* light grey */
+  color: #333;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* HEADER */
+header {
+  background: #2c3e50;   /* dark blue-grey */
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 3rem;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+header h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 1rem;
+}
+nav ul li a {
+  text-decoration: none;
+  color: white;
+  font-weight: 500;
+}
+nav ul li a:hover {
+  color: #27ae60;
+}
+
+/* CALL BUTTON */
+.emergency-call {
+  text-align: center;
+  margin-top: 2rem;
+}
+.call-btn {
+  background: red;
+  color: white;
+  padding: 12px 25px;
+  text-decoration: none;
+  font-size: 18px;
+  border-radius: 8px;
+  transition: background 0.3s;
+}
+.call-btn:hover {
+  background: #005fa3;
+}
+
+/* MAIN SECTION */
+.main {
+  text-align: center;
+  padding: 4rem 2rem;
+}
+.main p {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  color: #333;
+}
+.main h1 {
+  color: #2c3e50;
+  font-size: 3rem;
+  margin-bottom: 1.5rem;
+}
+
+/* EMERGENCY FORM */
+.emergency {
+  background: #ffffff;
+  padding: 2rem;
+  margin: 2rem auto;
+  border-radius: 12px;
+  max-width: 450px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+.emergency h2 {
+  margin-bottom: 1rem;
+  color: #2c3e50;
+}
+.save {
+  width: 95%;
+  padding: 0.8rem;
+  margin: 0.5rem 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+.issue {
+  background: #27ae60;   /* green */
+  color: white;
+  padding: 0.8rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  margin-top: 1rem;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+.issue:hover {
+  background: #219150;
+}
+
+/* EXTRA CONTACTS */
+.extra {
+  padding: 40px 20px;
+  text-align: center;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  max-width: 800px;
+  margin: 40px auto;
+}
+.extra h2 {
+  color: #2c3e50;
+  margin-bottom: 25px;
+}
+.contacts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+.contact-card {
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 10px;
+  flex: 1 1 220px;
+  max-width: 250px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.contact-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+.contact-card .icon {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 10px;
+}
+.contact-card p {
+  color: #333;
+  font-size: 1rem;
+}
+.contact-card a {
+  color: #0077cc;
+  text-decoration: none;
+  font-weight: bold;
+}
+.contact-card a:hover {
+  text-decoration: underline;
+}

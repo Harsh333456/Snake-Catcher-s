@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PetCare - Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🐾 Animal Rescuer</h1>
+    <nav>
+      <ul>
+        <li><a href="snake.html">Snake Info</a></li>
+        <li><a href="emergency.html">Emergency</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="admin.html">Admin</a></li>
+      </ul>
+    </nav>
+  </header>
+  <section class="emergency-call">
+    <a href="tel:+918856936260" class="call-btn">
+       🚨 Call Snake Catcher Now
+    </a>
+  </section>
+
+  <section class="main">
+    <p>This is your chance to save a life</p>
+    <h1>Help Us,<br> Save Them.</h1>
+
+  <!-- Emergency Form -->
+<div class="emergency">
+  <h2>🚨 Inform For Rescue 🚨</h2>
+  <form id="rescueForm">
+    <input type="text" class="save" name="name" placeholder="Your Name" required>
+    <input type="text" class="save" name="location" placeholder="Animal/Location" required>
+
+    <!-- WhatsApp Button Card -->
+    <button type="button" class="issue whatsapp-btn" id="whatsappBtn">
+      💬 Send Report via WhatsApp
+    </button>
+  </form>
+</div>
+
+</section>
+
+  </div>
+
+  
+
+  <section class="extra">
+  <h2>⚠️ Emergency Contacts for Animal Care</h2>
+  <div class="contacts">
+    <div class="contact-card">
+      <span class="icon">🐾</span>
+      <p><strong>Local NGO</strong><br><a href="tel:+919876543210">+91 98765 43210</a></p>
+    </div>
+    <div class="contact-card">
+      <span class="icon">🐕</span>
+      <p><strong>Dog Helpline</strong><br><a href="tel:1962">1962</a> (Govt. Helpline)</p>
+    </div>
+    <div class="contact-card">
+      <span class="icon">🐍</span>
+      <p><strong>Snake Catcher</strong><br><a href="tel:+919123456789">+91 91234 56789</a></p>
+    </div>
+  </div>
+</section>
+
+
+  <!-- Scripts -->
+<script>
+  // Counter PHP madhun number fetch karun animate karaych
+  fetch('counter.php')
+    .then(r => r.text())
+    .then(txt => {
+      const target = parseInt(txt || '0', 10);
+      const el = document.getElementById('counter');
+      let cur = 0;
+      const step = Math.max(1, Math.floor(target / 100)); // smooth speed
+      const timer = setInterval(() => {
+        cur += step;
+        if (cur >= target) { cur = target; clearInterval(timer); }
+        el.textContent = cur;
+      }, 20);
+    })
+    .catch(() => {
+      // fallback
+      const el = document.getElementById('counter');
+      el.textContent = '0';
+    });
+    
+  document.getElementById('whatsappBtn').addEventListener('click', () => {
+    const f = document.getElementById('rescueForm');
+    const msg =
+      `*Animal Rescue Alert*%0A` +
+      `Name: ${encodeURIComponent(f.name.value)}%0A` +
+      `Location / Animal: ${encodeURIComponent(f.location.value)}`;
+
+    const number = '918856936260';
+    const url = `https://wa.me/${number}?text=${msg}`;
+    window.open(url, '_blank' );
+  });
+</script>
+
+  </body>
+</html>

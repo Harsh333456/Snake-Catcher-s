@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Inform for Rescue</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="emergency.css">
+</head>
+<body>
+   <!-- Back Button -->
+  <div class="back-btn">
+    <a href="index.html">← Back to Home</a>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <h1>🐾 Inform for Rescue</h1>
+    <p>Please share quick details so we can act fast.</p>
+  </header>
+
+  <!-- Rescue Form -->
+  <main>
+    <form id="rescueForm">
+      <!-- 1) Reporter details -->
+      <section>
+        <h2>Reporter Details</h2>
+        <label>
+          Your Name
+          <input type="text" name="reporter_name" placeholder="Your full name" required />
+        </label>
+        <label>
+          Phone / WhatsApp
+          <input type="tel" name="reporter_phone" placeholder="+91XXXXXXXXXX" required />
+        </label>
+      </section>
+
+      <!-- 2) Animal details -->
+      <section>
+        <h2>Animal Details</h2>
+        <label>
+          Animal Type
+          <select name="animal_type" required>
+            <option value="">Select</option>
+            <option>Dog</option>
+            <option>Cat</option>
+            <option>Cow</option>
+            <option>Bird</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label>
+          Condition / Injury
+          <input type="text" name="condition" placeholder="Bleeding leg / hit by vehicle / sick etc." required />
+        </label>
+        <label>
+          Urgency
+          <select name="urgency" required>
+            <option>High (life-threatening)</option>
+            <option>Medium</option>
+            <option>Low</option>
+          </select>
+        </label>
+      </section>
+
+      <!-- 3) Location -->
+      <section>
+        <h2>Location</h2>
+        <label>
+          Address / Landmark
+          <input type="text" name="address" placeholder="Near ABC Temple, Main road signal" required />
+        </label>
+      </section>
+
+      <!-- 4) Photo (optional) -->
+      <section>
+        <h2>Photo (Optional)</h2>
+        <input type="file" name="photo" accept="image/*" />
+        <small>Attach a clear photo if safe. (This demo doesn't upload anywhere.)</small>
+      </section>
+
+      <!-- 5) Consent -->
+      <section>
+        <label>
+          <input type="checkbox" required />
+          I confirm the information is accurate to my knowledge.
+        </label>
+      </section>
+
+      <!-- Actions -->
+      <div>
+        <button type="submit">Submit Rescue Report</button>
+        <button type="button" id="whatsappBtn">Send via WhatsApp</button>
+      </div>
+    </form>
+
+    <!-- Success / Case created -->
+    <section id="successBox" hidden>
+      <h2>✅ Report Submitted</h2>
+      <p>Thank you! Your case ID is <strong id="caseId"></strong>.</p>
+      <p>Our team will reach out shortly at the provided number.</p>
+      <p><a href="index.html">← Back to Home</a></p>
+    </section>
+  </main>
+
+  <script>
+    // Generate simple case ID
+    function makeCaseId() {
+      const t = Date.now().toString().slice(-6);
+      const r = Math.random().toString(36).slice(2, 5).toUpperCase();
+      return "AC-" + r + "-" + t;
+    }
+
+    // WhatsApp prefilled message
+    document.getElementById('whatsappBtn').addEventListener('click', () => {
+      const f = document.getElementById('rescueForm');
+      const msg =
+        `*Animal Rescue Alert*%0A` +
+        `Name: ${encodeURIComponent(f.reporter_name.value)}%0A` +
+        `Phone: ${encodeURIComponent(f.reporter_phone.value)}%0A` +
+        `Animal: ${encodeURIComponent(f.animal_type.value)}%0A` +
+        `Condition: ${encodeURIComponent(f.condition.value)}%0A` +
+        `Urgency: ${encodeURIComponent(f.urgency.value)}%0A` +
+        `Address: ${encodeURIComponent(f.address.value)}`;
+
+      const number = '918856936260'; 
+      const url = `https://wa.me/${number}?text=${msg}`;
+      window.open(url, '_blank');
+    });
+
+    // Optional: Submit form locally and show case ID
+    document.getElementById('rescueForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const caseId = makeCaseId();
+      document.getElementById('caseId').textContent = caseId;
+      document.getElementById('rescueForm').style.display = 'none';
+      document.getElementById('successBox').hidden = false;
+    });
+  </script>
+</body>
+</html>

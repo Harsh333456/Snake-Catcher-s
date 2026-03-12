@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Volunteers - Admin Panel</title>
+  <link rel="stylesheet" href="volunteers.css">
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>Admin Panel</h2>
+    <ul>
+      <li><a href="admin.html">Dashboard</a></li>
+      <li><a href="#">Rescue Requests</a></li>
+      <li><a href="volunteers.html" class="active">Volunteers</a></li>
+
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <header>
+      <h1>Volunteers</h1>
+      <button class="add-btn">+ Add Volunteer</button>
+    </header>
+
+    <!-- Volunteer Table -->
+    <section class="table-section">
+      <h2>Registered Volunteers</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Contact</th>
+            <th>City</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>#01</td>
+            <td>Om Salvi</td>
+            <td></td>
+            <td></td>
+            <td><span class="status active">Active</span></td>
+            <td>
+              <button class="edit">Edit</button>
+              <button class="delete">Delete</button>
+            </td>
+          </tr>
+          <tr>
+            <td>#02</td>
+            <td>Khanvilkar</td>
+            <td></td>
+            <td></td>
+            <td><span class="status inactive">Inactive</span></td>
+            <td>
+              <button class="edit">Edit</button>
+              <button class="delete">Delete</button>
+            </td>
+          </tr>
+          <tr>
+            <td>#03</td>
+            <td>Karmarkar</td>
+            <td></td>
+            <td></td>
+            <td><span class="status active">Active</span></td>
+            <td>
+              <button class="edit">Edit</button>
+              <button class="delete">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</body>
+</html>

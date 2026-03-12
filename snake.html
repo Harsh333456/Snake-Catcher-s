@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snake Info</title>
+<link rel="stylesheet" href="snake.css">
+</head>
+<body>
+   <!-- Back Button -->
+  <div class="back-btn">
+    <a href="index.html">← Back to Home</a>
+  </div>
+<header>🐍 Snake Encyclopedia</header>
+
+<div class="container">
+  <ul class="list">
+    <!-- Venomous -->
+    <li class="active venomous" data-snake="cobra">Cobra</li>
+    <li class="venomous" data-snake="viper">Viper</li>
+    <li class="venomous" data-snake="kingcobra">King Cobra</li>
+    <li class="venomous" data-snake="coral">Coral Snake</li>
+    <li class="venomous" data-snake="rattlesnake">Rattlesnake</li>
+
+    <!-- Non-venomous -->
+    <li class="nonvenomous" data-snake="python">Python</li>
+    <li class="nonvenomous" data-snake="anaconda">Anaconda</li>
+    <li class="nonvenomous" data-snake="boa">Boa Constrictor</li>
+    <li class="nonvenomous" data-snake="garter">Garter Snake</li>
+  </ul>
+
+  <div class="infos">
+    <div id="cobra" class="info active"><h3>Cobra</h3>
+    <p>Venomous snake in Africa & Asia.</p></div>
+    <div id="viper" class="info"><h3>Viper</h3>
+    <p>Venomous with hinged fangs.</p></div>
+    <div id="kingcobra" class="info"><h3>
+      King Cobra</h3><p>Longest venomous snake, eats other snakes.</p></div>
+    <div id="coral" class="info"><h3>Coral Snake</h3>
+    <p>Small, highly venomous, colored rings.</p></div>
+    <div id="rattlesnake" class="info"><h3>Rattlesnake</h3><p>Venomous, rattles tail as warning.</p></div>
+    <div id="python" class="info"><h3>Python</h3>
+    <p>Non-venomous constrictor.</p></div>
+    <div id="anaconda" class="info"><h3>Anaconda</h3>
+    <p>Huge non-venomous snake in South America.</p></div>
+    <div id="boa" class="info"><h3>Boa Constrictor</h3>
+    <p>Non-venomous, kills by constriction.</p></div>
+    <div id="garter" class="info"><h3>Garter Snake</h3>
+    <p>Harmless non-venomous snake in North America.</p></div>
+  </div>
+</div>
+
+<script>
+document.querySelectorAll('.list li').forEach(i=>{
+  i.onclick=()=>{
+    document.querySelectorAll('.list li,.info').forEach(x=>x.classList.remove('active'));
+    i.classList.add('active');
+    document.getElementById(i.dataset.snake).classList.add('active');
+  }
+});
+</script>
+</body>
+</html>
